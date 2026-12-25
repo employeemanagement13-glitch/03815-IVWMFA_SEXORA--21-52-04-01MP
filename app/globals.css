@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by a "dark" class on <html> (set by the theme toggle, default: follow the system). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- design tokens ---------- */
+:root {
+  color-scheme: light;
+  --c-page: #ffffff;       /* page background */
+  --c-surface: #ffffff;    /* cards, inputs, menus */
+  --c-soft: #f3f4f4;       /* alternate section background */
+  --c-tint: #f0f2f1;       /* quiet highlight panels */
+  --c-line: #e3e5e5;       /* borders and dividers */
+  --c-ink: #1f2423;        /* main text */
+  --c-brand: #225e4d;      /* the one green: buttons, links, icons */
+  --c-brand-strong: #1b4d3f;
+  --c-brand-ink: #225e4d;
+  --c-accent: #225e4d;
+  --c-accent-ink: #ffffff;
+  --c-danger: #c0392b;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-page: #0e0f10;       /* near-black */
+  --c-surface: #0e0f10;    /* same as the page, so the whole app is one background */
+  --c-soft: #161819;       /* cards */
+  --c-tint: #202324;
+  --c-line: #2c2f31;
+  --c-ink: #ececec;
+  --c-brand: #2b8267;      /* the one green, lifted for dark backgrounds */
+  --c-brand-strong: #339879;
+  --c-brand-ink: #52bd99;
+  --c-accent: #2b8267;
+  --c-accent-ink: #ffffff;
+  --c-danger: #ff8a7a;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-soft: var(--c-soft);
+  --color-tint: var(--c-tint);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-brand: var(--c-brand);
+  --color-brand-strong: var(--c-brand-strong);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-danger: var(--c-danger);
+  --color-background: var(--c-page);
+  --color-foreground: var(--c-ink);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
+}
+
+html {
+  scroll-behavior: smooth;
+  zoom: 90%;
+}
+
+* {
+  font-family: var(--font-poppins);
+}
+
+body {
+  background: var(--c-page);
+  color: var(--c-ink);
+  font-family: var(--font-poppins), sans-serif;
+  min-width: 100vw;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--c-brand);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- legacy helper classes (blogs, publications, privacy, admin) ---------- */
+.heading {
+  @apply text-4xl md:text-6xl font-medium mb-6 tracking-tight text-ink;
+}
+.headingpara {
+  @apply text-[19px] text-ink/80 max-w-3xl mx-auto leading-relaxed;
+}
+.brightheadingpara {
+  @apply text-[19px] text-ink max-w-3xl mx-auto mb-16 leading-relaxed;
+}
+.sectionBackground {
+  @apply w-[80vw] mx-auto py-16 md:py-24 text-ink;
+}
+.buttonClass {
+  @apply p-3 bg-brand cursor-pointer text-white rounded-full shadow-lg transition-colors duration-200 hover:bg-brand-strong disabled:opacity-50;
+}
+.cardBackground {
+  @apply border border-soft bg-soft;
+}
+.heading3 {
+  @apply text-[18px] sm:text-xl md:text-2xl font-medium text-ink mb-4;
+}
+@layer components {
+  /* The one card style, taken from the blog cards on aroxes.com. */
+  .card { @apply rounded-xl border border-soft bg-soft cursor-pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.5s ease, scale 0.5s ease; }
+  .card:hover { @apply bg-surface border-line shadow-lg shadow-black/5; transform: translateY(-4px); }
+  .card-lift { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .card-lift:hover { @apply shadow-lg shadow-black/10; transform: translateY(-4px); }
+}
+
+/* Anything that can be pressed shows the hand pointer. */
+button:not(:disabled), a[href], [role="button"], select, summary, input[type="checkbox"], input[type="radio"], input[type="file"], input[type="submit"], label:has(input[type="checkbox"], input[type="radio"]) { cursor: pointer; }
+
+/* Public pages: no scrollbar strip, so coloured bands reach the edge of the screen. Scrolling works as usual. */
+html:not(:has(.admin-shell)) { scrollbar-width: none; }
+html:not(:has(.admin-shell))::-webkit-scrollbar { display: none; }
+
+.dark .card { border-color: var(--c-line); }
+.dark .card:hover { background-color: var(--c-tint); }
+
+.buttonstyles {
+  @apply bg-brand hover:bg-brand-strong text-white font-medium rounded-lg px-4 py-2 cursor-pointer transition-all duration-200 shadow-sm active:scale-[0.98];
+}
+.adminSearchbar {
+  @apply w-full mx-auto space-y-6 text-ink;
+}
+.adminSearchbarParent {
+  @apply flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-soft border border-line p-4 rounded-xl shadow-sm;
+}
+.searchparent {
+  @apply flex items-center border border-line px-3.5 py-2.5 rounded-lg w-full sm:w-80 gap-2.5 bg-surface focus-within:border-brand focus-within:ring-1 focus-within:ring-brand transition-all;
+}
+.search {
+  @apply outline-none text-ink text-sm w-full bg-transparent placeholder-ink/40;
+}
+
+/* ---- "How we work" road: draws itself, then the steps pop in ---- */
+.road-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.step-pop { opacity: 0; transform: translateY(10px) scale(0.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .road-draw { transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1); }
+  .step-pop { transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: var(--d, 0s); }
+}
+.in-view .road-draw { stroke-dashoffset: 0; }
+.in-view .step-pop { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .road-draw { stroke-dashoffset: 0; }
+  .step-pop { opacity: 1; transform: none; }
+}
+
+.content-fade { animation: content-fade 0.35s ease both; }
+@keyframes content-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .content-fade { animation: none; } }
+
+/* The page heading sits directly above the content that follows it. */
+.page-hero + section > div { padding-top: 2.5rem; }
+
+/* ---- Admin ---- */
+.admin-list { @apply overflow-hidden rounded-xl border border-line bg-surface divide-y divide-line; }
+.admin-list > * { margin: 0 !important; }
+.admin-list > div:not(.admin-row) { @apply rounded-none border-0; }
+.admin-row { @apply flex flex-col gap-4 px-5 py-4 transition-colors hover:bg-soft sm:flex-row sm:items-center sm:justify-between; }
+.admin-overlay { @apply fixed inset-0 z-50 flex justify-end bg-black/40; }
+.admin-drawer { @apply h-full w-full overflow-y-auto bg-surface shadow-2xl; animation: admin-drawer-in 0.25s ease both; }
+.admin-drawer-footer { @apply sticky bottom-0 flex justify-end gap-3 border-t border-line bg-surface py-4; }
+@keyframes admin-drawer-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .admin-drawer { animation: none; } }
+.admin-shell .adminSearchbarParent { @apply border-0 bg-transparent p-0 shadow-none; }
+.admin-shell .searchparent { @apply sm:w-96; }
+
+/* Drop-down arrows sit a little in from the edge (the browser's own arrow hugs the border). */
+select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a9499' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+}
+
+/* Admin: forms, panels, lists and dialogs ease in instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell main > *,
+  .admin-shell main > * > *,
+  .admin-shell form,
+  .admin-shell [role="alertdialog"],
+  .admin-shell .fixed.inset-0 > *,
+  .admin-shell [aria-live] > * { animation: admin-in 0.28s ease-out backwards; }
+  .admin-shell .fixed.inset-0 { animation: admin-fade 0.2s ease-out backwards; }
+}
+@keyframes admin-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes admin-fade { from { opacity: 0; } }
+
+/* A card is as tall as its own content: a long card never stretches the ones beside it. */
+.grid:has(> .card, > * > .card) { align-items: start; }
+
+/* Cards that appear after filtering or changing page fade in where they belong. Nothing flies around. */
+@keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
+.card-in { animation: card-in 0.22s ease-out; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+.menu-in { animation: menu-in 0.14s ease-out; }
+@media (prefers-reduced-motion: reduce) { .card-in, .menu-in { animation: none; } }
